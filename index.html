@@ -1,0 +1,142 @@
+DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Quest ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #1a1a2e;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .game-box {
+    text-align: center;
+    max-width: 600px;
+    padding: 30px;
+    background: #16213e;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+  }
+
+  h1 {
+    margin-bottom: 20px;
+  }
+
+  p {
+    font-size: 1.2em;
+    min-height: 60px;
+  }
+
+  .choices button {
+    margin: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #e94560;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .choices button:hover {
+    background: #ff2e63;
+  }
+
+  .restart {
+    margin-top: 20px;
+    background: #0f3460;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="game-box">
+  <h1>Love Quest ❤️</h1>
+  <p id="story">Loading...</p>
+  <div class="choices" id="choices"></div>
+</div>
+
+<script>
+  const storyText = document.getElementById("story");
+  const choicesDiv = document.getElementById("choices");
+
+  const story = {
+    start: {
+      text: "You wake up in a world where everything feels incomplete... until you remember someone special. What do you do?",
+      choices: [
+        { text: "Think about her 💭", next: "memory" },
+        { text: "Ignore it 🙄", next: "wrong1" }
+      ]
+    },
+
+    memory: {
+      text: "You remember her smile… suddenly the world feels brighter. What next?",
+      choices: [
+        { text: "Relive your first moment together ❤️", next: "firstMoment" },
+        { text: "Send her a message 📱", next: "message" }
+      ]
+    },
+
+    wrong1: {
+      text: "Yeah… that didn’t feel right. Something is missing. Try again.",
+      choices: [
+        { text: "Okay fine, think about her 😌", next: "memory" }
+      ]
+    },
+
+    firstMoment: {
+      text: "That moment changed everything. You realize she’s your favorite person.",
+      choices: [
+        { text: "Admit your feelings 💖", next: "confession" }
+      ]
+    },
+
+    message: {
+      text: "You type something… delete it… type again… because she deserves perfect words.",
+      choices: [
+        { text: "Say 'I miss you' 🥺", next: "confession" }
+      ]
+    },
+
+    confession: {
+      text: "You finally say it… and everything feels right.",
+      choices: [
+        { text: "Unlock your reward 🎁", next: "ending" }
+      ]
+    },
+
+    ending: {
+      text: "🏆 You unlocked: My Heart ❤️\n\nNo matter what choices you make in life, I’ll always choose you.",
+      choices: [
+        { text: "Play Again 🔄", next: "start", restart: true }
+      ]
+    }
+  };
+
+  function showScene(sceneKey) {
+    const scene = story[sceneKey];
+    storyText.innerText = scene.text;
+    choicesDiv.innerHTML = "";
+
+    scene.choices.forEach(choice => {
+      const btn = document.createElement("button");
+      btn.innerText = choice.text;
+      btn.onclick = () => showScene(choice.next);
+      if(choice.restart) btn.classList.add("restart");
+      choicesDiv.appendChild(btn);
+    });
+  }
+
+  showScene("start");
+</script>
+
+</body>
+</html>
